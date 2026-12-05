@@ -1,0 +1,181 @@
+{
+  "name": "PDF to Markdown for LLM summary (Apify mcpkit/pdf-to-markdown)",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## PDF, Word, Excel to Markdown -> LLM\n\n1. Create a **Header Auth** credential: Name `Authorization`, Value `Bearer YOUR_APIFY_TOKEN` (Apify Console -> Settings -> API & Integrations).\n2. Select it in **Convert to Markdown (Apify)**.\n3. Add your OpenAI credential (or swap the chat model node for Anthropic, Gemini, Ollama).\n4. Put your document URL in **Document URL** and click **Test workflow**.\n\nOne item per document: `markdown`, `tables[]`, `chunks[]`, `title`, `pageCount`, `success`, `error`. Failed documents are not charged and go to the lower branch.\n\nActor: https://apify.com/mcpkit/pdf-to-markdown",
+        "height": 420,
+        "width": 440
+      },
+      "id": "5b6f0c1e-0a51-4f1e-9a43-2f6f7d0a1c01",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [-520, -200]
+    },
+    {
+      "parameters": {},
+      "id": "5b6f0c1e-0a51-4f1e-9a43-2f6f7d0a1c02",
+      "name": "When clicking 'Test workflow'",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [0, 0]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a1f3c2d4-1111-4a2b-9c3d-000000000001",
+              "name": "fileUrl",
+              "value": "https://arxiv.org/pdf/1706.03762",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "5b6f0c1e-0a51-4f1e-9a43-2f6f7d0a1c03",
+      "name": "Document URL",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [220, 0]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/mcpkit~pdf-to-markdown/run-sync-get-dataset-items",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ urls: [$json.fileUrl], includeTables: true, chunkSize: 2000, chunkOverlap: 200 }) }}",
+        "options": {
+          "timeout": 300000
+        }
+      },
+      "id": "5b6f0c1e-0a51-4f1e-9a43-2f6f7d0a1c04",
+      "name": "Convert to Markdown (Apify)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [440, 0]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "a1f3c2d4-1111-4a2b-9c3d-000000000002",
+              "leftValue": "={{ $json.success }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "5b6f0c1e-0a51-4f1e-9a43-2f6f7d0a1c05",
+      "name": "Converted?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [660, 0]
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=You are given a document converted to Markdown. Write a 5-bullet summary and list the 3 most important numbers from its tables.\n\nTitle: {{ $json.title }}\nPages: {{ $json.pageCount }}\n\n{{ $json.markdown.slice(0, 60000) }}"
+      },
+      "id": "5b6f0c1e-0a51-4f1e-9a43-2f6f7d0a1c06",
+      "name": "Summarize document",
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.5,
+      "position": [900, -120]
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "gpt-4o-mini",
+          "mode": "list",
+          "cachedResultName": "gpt-4o-mini"
+        },
+        "options": {}
+      },
+      "id": "5b6f0c1e-0a51-4f1e-9a43-2f6f7d0a1c07",
+      "name": "OpenAI Chat Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [900, 80]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a1f3c2d4-1111-4a2b-9c3d-000000000003",
+              "name": "url",
+              "value": "={{ $json.url ?? $json.fileName }}",
+              "type": "string"
+            },
+            {
+              "id": "a1f3c2d4-1111-4a2b-9c3d-000000000004",
+              "name": "error",
+              "value": "={{ $json.error }}",
+              "type": "string"
+            },
+            {
+              "id": "a1f3c2d4-1111-4a2b-9c3d-000000000005",
+              "name": "needsOcr",
+              "value": "={{ $json.needsOcr }}",
+              "type": "boolean"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "5b6f0c1e-0a51-4f1e-9a43-2f6f7d0a1c08",
+      "name": "Failed documents (not charged)",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [900, 260]
+    }
+  ],
+  "connections": {
+    "When clicking 'Test workflow'": {
+      "main": [[{ "node": "Document URL", "type": "main", "index": 0 }]]
+    },
+    "Document URL": {
+      "main": [[{ "node": "Convert to Markdown (Apify)", "type": "main", "index": 0 }]]
+    },
+    "Convert to Markdown (Apify)": {
+      "main": [[{ "node": "Converted?", "type": "main", "index": 0 }]]
+    },
+    "Converted?": {
+      "main": [
+        [{ "node": "Summarize document", "type": "main", "index": 0 }],
+        [{ "node": "Failed documents (not charged)", "type": "main", "index": 0 }]
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [[{ "node": "Summarize document", "type": "ai_languageModel", "index": 0 }]]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false
+  }
+}
