@@ -7,6 +7,7 @@ Small, fast tools for AI agents, n8n and data pipelines, hosted on [Apify](https
 | [PDF to Markdown & Text Extractor](https://apify.com/mcpkit/pdf-to-markdown) | PDF, Word, Excel, PowerPoint and scans (optional OCR) to Markdown, JSON tables and RAG chunks with page numbers | $0.003 per document |
 | [Website Tech Stack Detector](https://apify.com/mcpkit/tech-stack-detector) | CMS, frameworks, analytics and ad pixels of any website, plus the company's email provider and SaaS tools from DNS | $0.002 per domain |
 | [Merge, Dedupe & Transform Datasets](https://apify.com/mcpkit/merge-dedup-datasets) | Merge Apify datasets and CSV, JSON or Excel files, remove duplicates, filter and reshape rows, export CSV or XLSX | $0.05 per 1,000 rows |
+| [Sitemap URL Extractor](https://apify.com/mcpkit/sitemap-urls-extractor) | All URLs from any website's sitemaps: filter by path and date, find PDF files, check status codes for broken links, export CSV or TXT | $0.20 per 1,000 URLs |
 
 ## Use with Claude, Cursor or any MCP client
 
@@ -16,7 +17,7 @@ One server, all tools (Streamable HTTP):
 {
   "mcpServers": {
     "mcpkit": {
-      "url": "https://mcp.apify.com/?tools=mcpkit/pdf-to-markdown,mcpkit/tech-stack-detector,mcpkit/merge-dedup-datasets",
+      "url": "https://mcp.apify.com/?tools=mcpkit/pdf-to-markdown,mcpkit/tech-stack-detector,mcpkit/merge-dedup-datasets,mcpkit/sitemap-urls-extractor",
       "headers": { "Authorization": "Bearer <APIFY_TOKEN>" }
     }
   }
@@ -36,7 +37,7 @@ curl -X POST "https://api.apify.com/v2/acts/mcpkit~pdf-to-markdown/run-sync-get-
   -d '{"urls": ["https://arxiv.org/pdf/1706.03762"]}'
 ```
 
-Replace `mcpkit~pdf-to-markdown` with `mcpkit~tech-stack-detector` (`{"domains": ["stripe.com"]}`) or `mcpkit~merge-dedup-datasets` (`{"fileUrls": ["https://example.com/a.csv"], "dedupFields": ["id"]}`).
+Replace `mcpkit~pdf-to-markdown` with `mcpkit~tech-stack-detector` (`{"domains": ["stripe.com"]}`), `mcpkit~merge-dedup-datasets` (`{"fileUrls": ["https://example.com/a.csv"], "dedupFields": ["id"]}`) or `mcpkit~sitemap-urls-extractor` (`{"urls": ["example.com"], "includePatterns": ["*.pdf"]}`).
 
 ## n8n
 
@@ -49,6 +50,7 @@ Ready-to-run examples (Apify public Tasks):
 - PDF: [tables to JSON](https://apify.com/mcpkit/pdf-to-markdown/examples/pdf-tables-to-json-markdown), [Word to Markdown](https://apify.com/mcpkit/pdf-to-markdown/examples/word-docx-to-markdown), [Excel to JSON](https://apify.com/mcpkit/pdf-to-markdown/examples/excel-to-json-markdown), [RAG chunks](https://apify.com/mcpkit/pdf-to-markdown/examples/pdf-to-rag-chunks), [image to text (OCR)](https://apify.com/mcpkit/pdf-to-markdown/examples/image-to-text-ocr), [scanned PDF OCR](https://apify.com/mcpkit/pdf-to-markdown/examples/scanned-pdf-to-text-ocr)
 - Websites: [Shopify store checker](https://apify.com/mcpkit/tech-stack-detector/examples/shopify-store-checker), [email provider lookup](https://apify.com/mcpkit/tech-stack-detector/examples/email-provider-saas-lookup), [CMS detector](https://apify.com/mcpkit/tech-stack-detector/examples/cms-detector), [marketing stack](https://apify.com/mcpkit/tech-stack-detector/examples/marketing-stack-checker)
 - Data: [remove duplicates from CSV](https://apify.com/mcpkit/merge-dedup-datasets/examples/remove-duplicates-csv), [JSON to CSV](https://apify.com/mcpkit/merge-dedup-datasets/examples/json-to-csv), [merge files](https://apify.com/mcpkit/merge-dedup-datasets/examples/merge-files-remove-duplicates), [filter CSV to Excel](https://apify.com/mcpkit/merge-dedup-datasets/examples/filter-csv-to-excel)
+- Sitemaps: [find PDF files](https://apify.com/mcpkit/sitemap-urls-extractor/examples/find-pdf-files), [new blog posts](https://apify.com/mcpkit/sitemap-urls-extractor/examples/new-blog-posts-monitor), [broken link checker](https://apify.com/mcpkit/sitemap-urls-extractor/examples/broken-link-checker), [sitemap to CSV](https://apify.com/mcpkit/sitemap-urls-extractor/examples/sitemap-to-csv)
 
 ## Feedback
 
