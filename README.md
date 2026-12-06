@@ -8,6 +8,7 @@ Small, fast tools for AI agents, n8n and data pipelines, hosted on [Apify](https
 | [Website Tech Stack Detector](https://apify.com/mcpkit/tech-stack-detector) | CMS, frameworks, analytics and ad pixels of any website, plus the company's email provider and SaaS tools from DNS | $0.002 per domain |
 | [Merge, Dedupe & Transform Datasets](https://apify.com/mcpkit/merge-dedup-datasets) | Merge Apify datasets and CSV, JSON or Excel files, remove duplicates, filter and reshape rows, export CSV or XLSX | $0.05 per 1,000 rows |
 | [Sitemap URL Extractor](https://apify.com/mcpkit/sitemap-urls-extractor) | All URLs from any website's sitemaps: filter by path and date, find PDF files, check status codes for broken links, export CSV or TXT | $0.20 per 1,000 URLs |
+| [Bulk File Downloader](https://apify.com/mcpkit/bulk-file-downloader) | Files, images and PDFs from URL lists, Apify datasets or web pages to storage with public links, SHA-256 and an optional ZIP; name files by SKU, skip files already saved | $0.001 per file (1 MB included) |
 
 ## Use with Claude, Cursor or any MCP client
 
@@ -17,7 +18,7 @@ One server, all tools (Streamable HTTP):
 {
   "mcpServers": {
     "mcpkit": {
-      "url": "https://mcp.apify.com/?tools=mcpkit/pdf-to-markdown,mcpkit/tech-stack-detector,mcpkit/merge-dedup-datasets,mcpkit/sitemap-urls-extractor",
+      "url": "https://mcp.apify.com/?tools=mcpkit/pdf-to-markdown,mcpkit/tech-stack-detector,mcpkit/merge-dedup-datasets,mcpkit/sitemap-urls-extractor,mcpkit/bulk-file-downloader",
       "headers": { "Authorization": "Bearer <APIFY_TOKEN>" }
     }
   }
@@ -37,7 +38,7 @@ curl -X POST "https://api.apify.com/v2/acts/mcpkit~pdf-to-markdown/run-sync-get-
   -d '{"urls": ["https://arxiv.org/pdf/1706.03762"]}'
 ```
 
-Replace `mcpkit~pdf-to-markdown` with `mcpkit~tech-stack-detector` (`{"domains": ["stripe.com"]}`), `mcpkit~merge-dedup-datasets` (`{"fileUrls": ["https://example.com/a.csv"], "dedupFields": ["id"]}`) or `mcpkit~sitemap-urls-extractor` (`{"urls": ["example.com"], "includePatterns": ["*.pdf"]}`).
+Replace `mcpkit~pdf-to-markdown` with `mcpkit~tech-stack-detector` (`{"domains": ["stripe.com"]}`), `mcpkit~merge-dedup-datasets` (`{"fileUrls": ["https://example.com/a.csv"], "dedupFields": ["id"]}`), `mcpkit~sitemap-urls-extractor` (`{"urls": ["example.com"], "includePatterns": ["*.pdf"]}`) or `mcpkit~bulk-file-downloader` (`{"urls": ["https://example.com/report.pdf"]}`).
 
 ## n8n
 
@@ -51,6 +52,7 @@ Ready-to-run examples (Apify public Tasks):
 - Websites: [Shopify store checker](https://apify.com/mcpkit/tech-stack-detector/examples/shopify-store-checker), [email provider lookup](https://apify.com/mcpkit/tech-stack-detector/examples/email-provider-saas-lookup), [CMS detector](https://apify.com/mcpkit/tech-stack-detector/examples/cms-detector), [marketing stack](https://apify.com/mcpkit/tech-stack-detector/examples/marketing-stack-checker)
 - Data: [remove duplicates from CSV](https://apify.com/mcpkit/merge-dedup-datasets/examples/remove-duplicates-csv), [JSON to CSV](https://apify.com/mcpkit/merge-dedup-datasets/examples/json-to-csv), [merge files](https://apify.com/mcpkit/merge-dedup-datasets/examples/merge-files-remove-duplicates), [filter CSV to Excel](https://apify.com/mcpkit/merge-dedup-datasets/examples/filter-csv-to-excel)
 - Sitemaps: [find PDF files](https://apify.com/mcpkit/sitemap-urls-extractor/examples/find-pdf-files), [new blog posts](https://apify.com/mcpkit/sitemap-urls-extractor/examples/new-blog-posts-monitor), [broken link checker](https://apify.com/mcpkit/sitemap-urls-extractor/examples/broken-link-checker), [sitemap to CSV](https://apify.com/mcpkit/sitemap-urls-extractor/examples/sitemap-to-csv)
+- Files: [product images by SKU](https://apify.com/mcpkit/bulk-file-downloader/examples/product-images-by-sku), [all PDFs from a page](https://apify.com/mcpkit/bulk-file-downloader/examples/download-pdfs-from-page), [images to ZIP](https://apify.com/mcpkit/bulk-file-downloader/examples/images-to-zip), [scheduled downloads](https://apify.com/mcpkit/bulk-file-downloader/examples/scheduled-file-downloads)
 
 ## Feedback
 
