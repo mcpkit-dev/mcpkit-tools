@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.mcpkit-dev/mcpkit",
   "title": "mcpkit tools for AI agents",
-  "description": "PDF/Office to Markdown, website tech stack lookup, and dataset merge/dedup tools via Apify.",
-  "version": "1.0.0",
+  "description": "PDF/Office to Markdown, tech stack lookup, dataset dedup and sitemap URL tools via Apify.",
+  "version": "1.1.0",
   "websiteUrl": "https://apify.com/mcpkit",
   "repository": {
     "url": "https://github.com/mcpkit-dev/mcpkit-tools",
@@ -12,7 +12,7 @@
   "remotes": [
     {
       "type": "streamable-http",
-      "url": "https://mcp.apify.com/?tools=mcpkit/pdf-to-markdown,mcpkit/tech-stack-detector,mcpkit/merge-dedup-datasets",
+      "url": "https://mcp.apify.com/?tools=mcpkit/pdf-to-markdown,mcpkit/tech-stack-detector,mcpkit/merge-dedup-datasets,mcpkit/sitemap-urls-extractor",
       "headers": [
         {
           "name": "Authorization",
