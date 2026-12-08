@@ -9,6 +9,7 @@ Small, fast tools for AI agents, n8n and data pipelines, hosted on [Apify](https
 | [Merge, Dedupe & Transform Datasets](https://apify.com/mcpkit/merge-dedup-datasets) | Merge Apify datasets, CSV, JSON, Excel and Google Sheets; remove duplicates (smart URL/email matching), only new rows between runs, VLOOKUP join, filter and reshape, export CSV or XLSX | $0.05 per 1,000 rows |
 | [Sitemap URL Extractor](https://apify.com/mcpkit/sitemap-urls-extractor) | All URLs from any website's sitemaps or RSS feeds: filter by path and date, monitor new, updated and removed pages, hreflang, titles and broken links, crawl sites without a sitemap, export CSV or TXT | $0.20 per 1,000 URLs |
 | [Bulk File Downloader](https://apify.com/mcpkit/bulk-file-downloader) | Files, images and PDFs from URL lists, Apify datasets or web pages to storage with public links, SHA-256 and an optional ZIP; name files by SKU, skip files already saved | $0.001 per file (1 MB included) |
+| [Website Contact Scraper](https://apify.com/mcpkit/website-contact-scraper) | Emails, phone numbers and social profiles of companies from their own websites, contact pages and Impressum: department tags, E.164 phones, VAT IDs; websites from a list, a dataset or Google Sheets | $0.0009 per website with contacts |
 
 ## Use with Claude, Cursor or any MCP client
 
@@ -18,7 +19,7 @@ One server, all tools (Streamable HTTP):
 {
   "mcpServers": {
     "mcpkit": {
-      "url": "https://mcp.apify.com/?tools=mcpkit/pdf-to-markdown,mcpkit/tech-stack-detector,mcpkit/merge-dedup-datasets,mcpkit/sitemap-urls-extractor,mcpkit/bulk-file-downloader",
+      "url": "https://mcp.apify.com/?tools=mcpkit/pdf-to-markdown,mcpkit/tech-stack-detector,mcpkit/merge-dedup-datasets,mcpkit/sitemap-urls-extractor,mcpkit/bulk-file-downloader,mcpkit/website-contact-scraper",
       "headers": { "Authorization": "Bearer <APIFY_TOKEN>" }
     }
   }
@@ -38,7 +39,7 @@ curl -X POST "https://api.apify.com/v2/acts/mcpkit~pdf-to-markdown/run-sync-get-
   -d '{"urls": ["https://arxiv.org/pdf/1706.03762"]}'
 ```
 
-Replace `mcpkit~pdf-to-markdown` with `mcpkit~tech-stack-detector` (`{"domains": ["stripe.com"]}`), `mcpkit~merge-dedup-datasets` (`{"fileUrls": ["https://example.com/a.csv"], "dedupFields": ["id"]}`), `mcpkit~sitemap-urls-extractor` (`{"urls": ["example.com"], "includePatterns": ["*.pdf"]}`) or `mcpkit~bulk-file-downloader` (`{"urls": ["https://example.com/report.pdf"]}`).
+Replace `mcpkit~pdf-to-markdown` with `mcpkit~tech-stack-detector` (`{"domains": ["stripe.com"]}`), `mcpkit~merge-dedup-datasets` (`{"fileUrls": ["https://example.com/a.csv"], "dedupFields": ["id"]}`), `mcpkit~sitemap-urls-extractor` (`{"urls": ["example.com"], "includePatterns": ["*.pdf"]}`), `mcpkit~bulk-file-downloader` (`{"urls": ["https://example.com/report.pdf"]}`) or `mcpkit~website-contact-scraper` (`{"urls": ["example.com"]}`).
 
 ## n8n
 
@@ -53,6 +54,7 @@ Ready-to-run examples (Apify public Tasks):
 - Data: [remove duplicates from CSV](https://apify.com/mcpkit/merge-dedup-datasets/examples/remove-duplicates-csv), [JSON to CSV](https://apify.com/mcpkit/merge-dedup-datasets/examples/json-to-csv), [merge files](https://apify.com/mcpkit/merge-dedup-datasets/examples/merge-files-remove-duplicates), [filter CSV to Excel](https://apify.com/mcpkit/merge-dedup-datasets/examples/filter-csv-to-excel), [only new rows](https://apify.com/mcpkit/merge-dedup-datasets/examples/only-new-rows), [VLOOKUP join](https://apify.com/mcpkit/merge-dedup-datasets/examples/vlookup-join-two-tables)
 - Sitemaps: [find PDF files](https://apify.com/mcpkit/sitemap-urls-extractor/examples/find-pdf-files), [new blog posts](https://apify.com/mcpkit/sitemap-urls-extractor/examples/new-blog-posts-monitor), [broken link checker](https://apify.com/mcpkit/sitemap-urls-extractor/examples/broken-link-checker), [sitemap to CSV](https://apify.com/mcpkit/sitemap-urls-extractor/examples/sitemap-to-csv), [hreflang checker](https://apify.com/mcpkit/sitemap-urls-extractor/examples/hreflang-checker), [competitor new pages monitor](https://apify.com/mcpkit/sitemap-urls-extractor/examples/competitor-new-pages-monitor)
 - Files: [product images by SKU](https://apify.com/mcpkit/bulk-file-downloader/examples/product-images-by-sku), [all PDFs from a page](https://apify.com/mcpkit/bulk-file-downloader/examples/download-pdfs-from-page), [images to ZIP](https://apify.com/mcpkit/bulk-file-downloader/examples/images-to-zip), [scheduled downloads](https://apify.com/mcpkit/bulk-file-downloader/examples/scheduled-file-downloads)
+- Contacts: [Google Maps leads contacts](https://apify.com/mcpkit/website-contact-scraper/examples/google-maps-leads-contacts), [company emails and phones](https://apify.com/mcpkit/website-contact-scraper/examples/company-emails-and-phones), [Impressum VAT ID scraper](https://apify.com/mcpkit/website-contact-scraper/examples/eu-company-legal-data)
 
 ## Feedback
 
