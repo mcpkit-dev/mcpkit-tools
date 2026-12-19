@@ -2,6 +2,8 @@
 
 Small, fast tools for AI agents, n8n and data pipelines, hosted on [Apify](https://apify.com/mcpkit). Every tool works as an MCP tool through Apify MCP, as a plain HTTP API, and in n8n or Make. You pay per result; failed items are free.
 
+Articles and walkthroughs: [dev.to/mcpkit](https://dev.to/mcpkit)
+
 | Tool | What it does | Price (Free plan) |
 |---|---|---|
 | [PDF to Markdown & Text Converter](https://apify.com/mcpkit/pdf-to-markdown) | PDF, Word, Excel, PowerPoint and scans (optional OCR) to Markdown, JSON tables, text by page and RAG chunks with headings; arXiv, Google Drive, Dropbox and OneDrive links, password-protected PDFs, URLs from a dataset | $0.003 per document |
@@ -10,7 +12,7 @@ Small, fast tools for AI agents, n8n and data pipelines, hosted on [Apify](https
 | [Sitemap URL Extractor & Broken Link Checker](https://apify.com/mcpkit/sitemap-urls-extractor) | All URLs from any website's sitemaps or RSS feeds: filter by path and date, monitor new, updated and removed pages, hreflang, titles and broken links, crawl sites without a sitemap, export CSV or TXT | $0.20 per 1,000 URLs |
 | [Bulk Image Downloader](https://apify.com/mcpkit/bulk-file-downloader) | Files, images and PDFs from URL lists, Apify datasets or web pages to storage with public links, SHA-256 and an optional ZIP; name files by SKU, skip files already saved | $0.001 per file (1 MB included) |
 | [Website Email Extractor](https://apify.com/mcpkit/website-contact-scraper) | Emails, phone numbers and social profiles of companies from their own websites, contact pages and Impressum: department tags, E.164 phones, VAT IDs; websites from a list, a dataset or Google Sheets | $0.0009 per website with contacts |
-| [Website to Markdown for RAG](https://apify.com/mcpkit/website-to-markdown) | Any website or docs section to clean Markdown and token-counted RAG chunks with stable IDs; sync changeset (add, update, delete) so you re-embed only what changed, PDF and Office files from the site, llms.txt and llms-full.txt | $0.0005 per page |
+| [Website to Markdown & llms.txt for RAG + Sync](https://apify.com/mcpkit/website-to-markdown) | Any website or docs section to clean Markdown and token-counted RAG chunks with stable IDs; sync changeset (add, update, delete) so you re-embed only what changed, PDF and Office files from the site, llms.txt and llms-full.txt | $0.0005 per page |
 
 ## Use with Claude, Cursor or any MCP client
 
