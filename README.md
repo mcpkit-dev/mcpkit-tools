@@ -42,7 +42,7 @@ curl -X POST "https://api.apify.com/v2/acts/mcpkit~pdf-to-markdown/run-sync-get-
   -d '{"urls": ["https://arxiv.org/pdf/1706.03762"]}'
 ```
 
-Replace `mcpkit~pdf-to-markdown` with `mcpkit~tech-stack-detector` (`{"domains": ["stripe.com"]}`), `mcpkit~merge-dedup-datasets` (`{"fileUrls": ["https://example.com/a.csv"], "dedupFields": ["id"]}`), `mcpkit~sitemap-urls-extractor` (`{"urls": ["example.com"], "includePatterns": ["*.pdf"]}`), `mcpkit~bulk-file-downloader` (`{"urls": ["https://example.com/report.pdf"]}`) `mcpkit~website-contact-scraper` (`{"urls": ["example.com"]}`) or `mcpkit~website-to-markdown` (`{"startUrls": ["https://docs.example.com/guide/"]}`).
+Replace `mcpkit~pdf-to-markdown` with `mcpkit~tech-stack-detector` (`{"domains": ["stripe.com"]}`), `mcpkit~merge-dedup-datasets` (`{"fileUrls": ["https://example.com/a.csv"], "dedupFields": ["id"]}`), `mcpkit~sitemap-urls-extractor` (`{"urls": ["example.com"], "includePatterns": ["*.pdf"]}`), `mcpkit~bulk-file-downloader` (`{"urls": ["https://example.com/report.pdf"]}`), `mcpkit~website-contact-scraper` (`{"urls": ["example.com"]}`) or `mcpkit~website-to-markdown` (`{"startUrls": ["https://docs.example.com/guide/"]}`).
 
 ## n8n
 
